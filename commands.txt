@@ -1,0 +1,87 @@
+# DermaVision AI — Project Commands (Windows PowerShell)
+# Research and educational use only. Not for clinical diagnosis.
+
+# ==============================================================================
+# 1. INITIAL SETUP & INSTALLATION
+# ==============================================================================
+
+# Create Python 3.11 virtual environment and install core dependencies
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# Optional: Install ML (TensorFlow, OpenCV, MLflow), AI (Gemini, LangGraph, ChromaDB), and dev/test packages
+.\.venv\Scripts\python.exe -m pip install -r requirements-ml.txt -r requirements-ai.txt -r requirements-dev.txt
+
+# Create local .env from template (edit DATABASE_URL and GEMINI_API_KEY privately; never commit .env)
+Copy-Item .env.example .env
+
+# Install frontend dependencies and build React production bundle
+cd frontend
+npm.cmd ci
+npm.cmd run build
+cd ..
+
+# Initialize MySQL tables (dv_users, dv_sessions, dv_analyses) after creating schema `dermavision`
+.\.venv\Scripts\python.exe -m scripts.init_db
+
+# ==============================================================================
+# 2. RUN THE APPLICATION LOCALLY
+# ==============================================================================
+
+# Start FastAPI backend + built React frontend at http://127.0.0.1:8000 (Swagger at /docs)
+.\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+
+# Optional frontend development mode (run in a second terminal while backend is running)
+cd frontend
+npm.cmd run dev
+
+# Convenience PowerShell scripts (if execution policy allows)
+.\setup.ps1
+.\start.ps1
+
+# ==============================================================================
+# 3. DATASET PREPARATION, KAGGLE TRAINING & ARTIFACT IMPORT
+# ==============================================================================
+
+# Audit original local dataset (read-only)
+.\.venv\Scripts\python.exe -m scripts.audit_dataset
+
+# Create deduplicated, leakage-free 70/15/15 stratified working copy (1,051 unique images)
+.\.venv\Scripts\python.exe -m scripts.prepare_dataset --source data --output runtime\dataset_prepared --overwrite
+
+# Local training and evaluation commands (replace <model> with dcnn, alexnet, densenet201, vgg16, mobilenetv2, efficientnetv2, or vit)
+.\.venv\Scripts\python.exe -m ml.train --model mobilenetv2 --data runtime\dataset_prepared --epochs 20 --fine-tune-epochs 10 --batch 16 --check-near-dups --confirm-data
+.\.venv\Scripts\python.exe -m ml.evaluate --model mobilenetv2 --data runtime\dataset_prepared --confirm-holdout
+
+# Import verified .keras models, evaluation charts/metrics, and MLflow runs exported from Kaggle
+# (Run notebooks/DermaVision_Kaggle_Training.ipynb on Kaggle GPU to produce dermavision_kaggle_artifacts.zip)
+.\.venv\Scripts\python.exe -m scripts.import_artifacts path\to\dermavision_kaggle_artifacts.zip
+
+# ==============================================================================
+# 4. TEST & CODE VERIFICATION
+# ==============================================================================
+
+# Bytecode syntax check
+.\.venv\Scripts\python.exe -m compileall -q backend ml scripts
+
+# Run full Pytest suite (API, MySQL/SQLite auth, ML/Grad-CAM, dataset prep, artifact import, AI assistant)
+.\.venv\Scripts\python.exe -m pytest -v
+
+# ==============================================================================
+# 5. GIT & GITHUB PUSH COMMANDS (run only after reviewing git status & exclusions)
+# ==============================================================================
+
+# Initialize Git repository (if not yet initialized) and set main branch
+git init
+git branch -M main
+git remote add origin https://github.com/shanthireddaiah/Skin_cancer_classification_DCNN.git
+
+# Verify excluded files (.env, .venv, data/, images/, runtime/, models/*.h5, node_modules/, dist/)
+git status
+
+# Stage source files, commit, and push to GitHub main branch
+git add .
+git diff --cached --stat
+git commit -m "DermaVision AI: React + FastAPI platform, 7 ML pipelines, Kaggle GPU notebook, floating Gemini RAG chat"
+git push -u origin main

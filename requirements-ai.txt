@@ -1,0 +1,6 @@
+-r requirements.txt
+google-genai>=1.25,<2
+langchain-core>=0.3,<2
+langchain-text-splitters>=0.3,<2
+langgraph>=0.4,<2
+chromadb>=1.0,<2

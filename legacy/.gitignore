@@ -1,0 +1,14 @@
+# Ignore the dcnn.h5 file
+tf28env/
+# Ignore virtual environment
+tf28env/
+
+bfg.jar
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
+*.pyo
+
+# Ignore large files
+*.csv

@@ -1,0 +1,7 @@
+Model,Accuracy
+DenseNet201,78.79
+ResNet101,86.06
+DCNN,76.36
+MobileNetV2,70.3
+VGG-16,78.79
+AlexNet,52.73

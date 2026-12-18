@@ -1,0 +1,156 @@
+[
+  {
+    "id": "dcnn",
+    "name": "DCNN",
+    "version": "legacy",
+    "artifact": "models/DCNN.h5",
+    "sha256": "1628b2cdd74c39872c439a7dfff1fe532a663526367ae70fe1f77505c4e95065",
+    "size_bytes": 708962280,
+    "input_size": [
+      256,
+      256
+    ],
+    "preprocessing": "raw_0_255",
+    "output": "unknown",
+    "classes": [
+      "benign",
+      "malignant"
+    ],
+    "verified": false,
+    "notes": "Input resolution and label order copied from legacy app; confirm from original training metadata before inference."
+  },
+  {
+    "id": "alexnet",
+    "name": "AlexNet",
+    "version": "legacy",
+    "artifact": "models/AlexNet.h5",
+    "sha256": "dde34f847f210c84611f9759b657793646f27560434293d0e0a8c3c7a100e53c",
+    "size_bytes": 708974352,
+    "input_size": [
+      256,
+      256
+    ],
+    "preprocessing": "raw_0_255",
+    "output": "unknown",
+    "classes": [
+      "benign",
+      "malignant"
+    ],
+    "verified": false,
+    "notes": "Input resolution and label order copied from legacy app; confirm from original training metadata before inference."
+  },
+  {
+    "id": "densenet201",
+    "name": "DenseNet201",
+    "version": "legacy",
+    "artifact": "models/DenseNet201.h5",
+    "sha256": "648679a49a3e8a70927183c07b4fe8971f0fd1b58207a71e3b2e51720a269f74",
+    "size_bytes": 299353392,
+    "input_size": [
+      224,
+      224
+    ],
+    "preprocessing": "raw_0_255",
+    "output": "unknown",
+    "classes": [
+      "benign",
+      "malignant"
+    ],
+    "verified": false,
+    "notes": "224x224 transfer-learning architecture; train on prepared 1,051-image dataset to enable."
+  },
+  {
+    "id": "mobilenetv2",
+    "name": "MobileNetV2",
+    "version": "legacy",
+    "artifact": "models/MobileNetv2.h5",
+    "sha256": "8a901186adc968caca3b72dcd91d7a3111b324cc2c3e7ee04fe832fcc7278e82",
+    "size_bytes": 90500888,
+    "input_size": [
+      224,
+      224
+    ],
+    "preprocessing": "raw_0_255",
+    "output": "unknown",
+    "classes": [
+      "benign",
+      "malignant"
+    ],
+    "verified": false,
+    "notes": "224x224 transfer-learning architecture; train on prepared 1,051-image dataset to enable."
+  },
+  {
+    "id": "vgg16",
+    "name": "VGG16",
+    "version": "legacy",
+    "artifact": "models/vgg16.h5",
+    "sha256": "53a7142e92cdf5378b08c6a0d4b6654961a42120299f8464d88f6d13eb28cd3b",
+    "size_bytes": 220813472,
+    "input_size": [
+      224,
+      224
+    ],
+    "preprocessing": "raw_0_255",
+    "output": "unknown",
+    "classes": [
+      "benign",
+      "malignant"
+    ],
+    "verified": false,
+    "notes": "224x224 transfer-learning architecture; train on prepared 1,051-image dataset to enable."
+  },
+  {
+    "id": "resnet101",
+    "name": "ResNet101",
+    "version": "legacy",
+    "artifact": "models/ResNet101.h5",
+    "input_size": [
+      128,
+      128
+    ],
+    "preprocessing": "raw_0_255",
+    "output": "unknown",
+    "classes": [
+      "benign",
+      "malignant"
+    ],
+    "verified": false,
+    "notes": "Referenced by old app and CSV; weights not supplied."
+  },
+  {
+    "id": "efficientnetv2",
+    "name": "EfficientNetV2-B0",
+    "version": "experimental",
+    "artifact": "runtime/models/efficientnetv2.keras",
+    "input_size": [
+      224,
+      224
+    ],
+    "preprocessing": "raw_0_255",
+    "output": "softmax",
+    "classes": [
+      "benign",
+      "malignant"
+    ],
+    "verified": false,
+    "notes": "Train from a complete licensed dataset."
+  },
+  {
+    "id": "vit",
+    "name": "Vision Transformer",
+    "version": "experimental",
+    "artifact": "runtime/models/vit.keras",
+    "input_size": [
+      224,
+      224
+    ],
+    "preprocessing": "raw_0_255",
+    "output": "softmax",
+    "classes": [
+      "benign",
+      "malignant"
+    ],
+    "verified": false,
+    "notes": "Experimental; Grad-CAM not supported."
+  }
+]

@@ -1,0 +1,2 @@
+# DermaVision architecture
+The React application uses JavaScript, Vite and React Router. FastAPI serves API routes and optionally the built frontend from a single origin. MySQL stores accounts, opaque session token hashes and optional prediction metadata. Uploaded image bytes are held in memory for inference, not persisted automatically. The model registry lists artifact availability. Legacy Flask is archived, not served in production. Classification uses verified TensorFlow/Keras model artifacts independently of Gemini. LFS pointers are not trained weights.

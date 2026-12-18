@@ -1,0 +1,26 @@
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+runtime/*
+!runtime/.gitkeep
+runs/
+mlruns/
+mlflow.db
+*.sqlite*
+*.log
+*.zip
+# Private datasets, sample images, and model weights must not be committed.
+data/
+images/
+uploads/
+models/*.h5
+models/*.keras
+*.h5
+*.keras
